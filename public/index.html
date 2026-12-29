@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075e54">
+  <title>WhatsApp Link Assistance</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">WhatsApp Link Assistance</div>
+    <select id="language" aria-label="Choose language">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+    </select>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="tag">Independent support guide</span>
+      <h1 id="heading">Link your WhatsApp devices safely.</h1>
+      <p id="intro">Follow the official steps to connect WhatsApp Web or another device to your account.</p>
+      <a class="primary" href="https://faq.whatsapp.com/" target="_blank" rel="noopener">
+        Visit WhatsApp Help Centre
+      </a>
+    </section>
+
+    <section class="panel">
+      <h2 id="steps-title">How to link a device</h2>
+      <ol id="steps">
+        <li>Open WhatsApp on your primary phone.</li>
+        <li>Open Settings or the menu and select Linked Devices.</li>
+        <li>Tap Link a Device.</li>
+        <li>Follow the instructions displayed by WhatsApp on the device you want to link.</li>
+      </ol>
+    </section>
+
+    <section class="warning">
+      <h2 id="safety-title">Protect your account</h2>
+      <ul id="safety-list">
+        <li>Never share your WhatsApp verification code or two-step verification PIN.</li>
+        <li>Only link devices that you personally own or trust.</li>
+        <li>Never pay anyone or buy gift cards to receive a WhatsApp linking code.</li>
+        <li>Review Linked Devices and log out of any device you do not recognise.</li>
+      </ul>
+      <p><strong>Important:</strong> WhatsApp's Linked Devices feature is free. We are an independent information service and are not affiliated with WhatsApp, Meta or Apple.</p>
+    </section>
+
+    <section class="panel">
+      <h2 id="support-title">Contact support</h2>
+      <p id="support-intro">Send a general question. Do not include passwords, verification codes, PINs or QR codes.</p>
+      <form id="support-form">
+        <label for="name" id="name-label">Your name</label>
+        <input id="name" name="name" maxlength="80" required>
+
+        <label for="email" id="email-label">Email address</label>
+        <input id="email" name="email" type="email" maxlength="150" required>
+
+        <label for="message" id="message-label">Your message</label>
+        <textarea id="message" name="message" rows="5" maxlength="1500" required></textarea>
+
+        <button type="submit" id="send-button">Send message</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Independent guidance only. WhatsApp is a trademark of Meta Platforms, Inc.</p>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        heading: "Link your WhatsApp devices safely.",
+        intro: "Follow the official steps to connect WhatsApp Web or another device to your account.",
+        stepsTitle: "How to link a device",
+        steps: [
+          "Open WhatsApp on your primary phone.",
+          "Open Settings or the menu and select Linked Devices.",
+          "Tap Link a Device.",
+          "Follow the instructions displayed by WhatsApp on the device you want to link."
+        ],
+        safetyTitle: "Protect your account",
+        safety: [
+          "Never share your WhatsApp verification code or two-step verification PIN.",
+          "Only link devices that you personally own or trust.",
+          "Never pay anyone or buy gift cards to receive a WhatsApp linking code.",
+          "Review Linked Devices and log out of any device you do not recognise."
+        ],
+        supportTitle: "Contact support",
+        supportIntro: "Send a general question. Do not include passwords, verification codes, PINs or QR codes.",
+        name: "Your name",
+        email: "Email address",
+        message: "Your message",
+        send: "Send message",
+        sending: "Sending...",
+        success: "Your message has been received.",
+        error: "Unable to send your message. Please try again later."
+      },
+      es: {
+        heading: "Vincula tus dispositivos de WhatsApp de forma segura.",
+        intro: "Sigue los pasos oficiales para conectar WhatsApp Web u otro dispositivo a tu cuenta.",
+        stepsTitle: "Cómo vincular un dispositivo",
+        steps: [
+          "Abre WhatsApp en tu teléfono principal.",
+          "Abre Ajustes o el menú y selecciona Dispositivos vinculados.",
+          "Pulsa Vincular un dispositivo.",
+          "Sigue las instrucciones que muestra WhatsApp en el dispositivo que deseas vincular."
+        ],
+        safetyTitle: "Protege tu cuenta",
+        safety: [
+          "Nunca compartas tu código de verificación ni tu PIN de verificación en dos pasos.",
+          "Vincula solamente dispositivos que sean tuyos o de confianza.",
+          "Nunca pagues ni compres tarjetas regalo para recibir un código de vinculación.",
+          "Revisa los dispositivos vinculados y cierra sesión en los que no reconozcas."
+        ],
+        supportTitle: "Contactar con soporte",
+        supportIntro: "Envía una pregunta general. No incluyas contraseñas, códigos, PIN ni códigos QR.",
+        name: "Tu nombre",
+        email: "Correo electrónico",
+        message: "Tu mensaje",
+        send: "Enviar mensaje",
+        sending: "Enviando...",
+        success: "Hemos recibido tu mensaje.",
+        error: "No se pudo enviar el mensaje. Inténtalo más tarde."
+      }
+    };
+
+    const language = document.getElementById("language");
+
+    function setLanguage(lang) {
+      const t = translations[lang];
+      document.getElementById("heading").textContent = t.heading;
+      document.getElementById("intro").textContent = t.intro;
+      document.getElementById("steps-title").textContent = t.stepsTitle;
+      document.getElementById("steps").innerHTML = t.steps.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("safety-title").textContent = t.safetyTitle;
+      document.getElementById("safety-list").innerHTML = t.safety.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("support-title").textContent = t.supportTitle;
+      document.getElementById("support-intro").textContent = t.supportIntro;
+      document.getElementById("name-label").textContent = t.name;
+      document.getElementById("email-label").textContent = t.email;
+      document.getElementById("message-label").textContent = t.message;
+      document.getElementById("send-button").textContent = t.send;
+      document.getElementById("form-status").textContent = "";
+      document.documentElement.lang = lang;
+    }
+
+    language.addEventListener("change", event => setLanguage(event.target.value));
+
+    document.getElementById("support-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = document.getElementById("send-button");
+      const status = document.getElementById("form-status");
+      const lang = language.value;
+      const t = translations[lang];
+
+      button.disabled = true;
+      button.textContent = t.sending;
+      status.textContent = "";
+
+      try {
+        const response = await fetch("/api/support", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            message: document.getElementById("message").value
+          })
+        });
+
+        if (!response.ok) throw new Error("Request failed");
+        status.textContent = t.success;
+        event.target.reset();
+      } catch {
+        status.textContent = t.error;
+      } finally {
+        button.disabled = false;
+        button.textContent = t.send;
+      }
+    });
+  </script>
+</body>
+</html>
