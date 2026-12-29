@@ -1,0 +1,17 @@
+
+{
+  "name": "whatsapp-link-assistance",
+  "version": "1.0.0",
+  "description": "Independent WhatsApp device-linking guidance and support website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "helmet": "^8.0.0"
+  }
+}
