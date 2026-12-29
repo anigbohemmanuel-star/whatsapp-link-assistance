@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075e54">
+  <title>WhatsApp Link Assistance</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">WhatsApp Link Assistance</div>
+  <select id="language" aria-label="Choose language">
+    <option value="en">English</option>
+    <option value="es">Español</option>
+  </select>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="tag">DEVICE LINKING SUPPORT</span>
+    <h1 id="heading">Connect your WhatsApp devices safely.</h1>
+    <p id="intro">Get clear guidance for linking WhatsApp Web and other trusted devices.</p>
+    <a href="https://faq.whatsapp.com/" target="_blank" rel="noopener">
+      Official WhatsApp Help Centre
+    </a>
+  </section>
+
+  <section class="panel">
+    <h2 id="steps-title">How device linking works</h2>
+    <ol id="steps">
+      <li>Open WhatsApp on your primary phone.</li>
+      <li>Select Linked Devices in Settings or the menu.</li>
+      <li>Tap Link a Device.</li>
+      <li>Follow the instructions displayed by WhatsApp.</li>
+    </ol>
+  </section>
+
+  <section class="warning">
+    <h2 id="safety-title">Your account security matters</h2>
+    <ul id="safety">
+      <li>Never share your WhatsApp verification code or PIN.</li>
+      <li>Only link devices you trust.</li>
+      <li>Never pay for a WhatsApp linking QR code.</li>
+      <li>Check your Linked Devices regularly.</li>
+    </ul>
+    <p>WhatsApp device linking is free. This is an independent support service, not affiliated with WhatsApp, Meta or Apple.</p>
+  </section>
+
+  <section class="panel" id="contact">
+    <h2 id="support-title">Submit a support request</h2>
+    <p id="support-intro">Enter your contact details and describe the assistance you need.</p>
+
+    <form id="support-form">
+      <label for="name" id="name-label">Full name</label>
+      <input id="name" name="name" maxlength="80" required>
+
+      <label for="email" id="email-label">Email address</label>
+      <input id="email" name="email" type="email" maxlength="150" required>
+
+      <label for="message" id="message-label">How can we help?</label>
+      <textarea id="message" name="message" rows="5" maxlength="1500" required></textarea>
+
+      <button type="submit" id="send">Submit request</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section id="confirmation" hidden>
+      <h2 id="confirmation-title">Request received!</h2>
+      <p id="confirmation-message">
+        Thank you for submitting your details. Your request has been received successfully. Our support team will reach out to you at the email address provided with further instructions on how to link your WhatsApp device securely.
+      </p>
+    </section>
+  </section>
+</main>
+
+<footer>
+  Independent guidance only. WhatsApp is a trademark of Meta Platforms, Inc.
+</footer>
+
+<script>
+const translations = {
+  en: {
+    heading: "Connect your WhatsApp devices safely.",
+    intro: "Get clear guidance for linking WhatsApp Web and other trusted devices.",
+    stepsTitle: "How device linking works",
+    steps: [
+      "Open WhatsApp on your primary phone.",
+      "Select Linked Devices in Settings or the menu.",
+      "Tap Link a Device.",
+      "Follow the instructions displayed by WhatsApp."
+    ],
+    safetyTitle: "Your account security matters",
+    safety: [
+      "Never share your WhatsApp verification code or PIN.",
+      "Only link devices you trust.",
+      "Never pay for a WhatsApp linking QR code.",
+      "Check your Linked Devices regularly."
+    ],
+    supportTitle: "Submit a support request",
+    supportIntro: "Enter your contact details and describe the assistance you need.",
+    name: "Full name",
+    email: "Email address",
+    message: "How can we help?",
+    send: "Submit request",
+    sending: "Submitting...",
+    confirmationTitle: "Request received!",
+    confirmationMessage: "Thank you for submitting your details. Your request has been received successfully. Our support team will reach out to you at the email address provided with further instructions on how to link your WhatsApp device securely.",
+    error: "We could not submit your request. Please try again."
+  },
+  es: {
+    heading: "Conecta tus dispositivos de WhatsApp de forma segura.",
+    intro: "Obtén instrucciones claras para vincular WhatsApp Web y otros dispositivos de confianza.",
+    stepsTitle: "Cómo funciona la vinculación",
+    steps: [
+      "Abre WhatsApp en tu teléfono principal.",
+      "Selecciona Dispositivos vinculados en Ajustes o en el menú.",
+      "Pulsa Vincular un dispositivo.",
+      "Sigue las instrucciones que muestra WhatsApp."
+    ],
+    safetyTitle: "La seguridad de tu cuenta es importante",
+    safety: [
+      "Nunca compartas tu código de verificación ni tu PIN.",
+      "Vincula solamente dispositivos de confianza.",
+      "Nunca pagues por un código QR de vinculación.",
+      "Revisa regularmente tus dispositivos vinculados."
+    ],
+    supportTitle: "Enviar una solicitud de soporte",
+    supportIntro: "Introduce tus datos de contacto y describe la ayuda que necesitas.",
+    name: "Nombre completo",
+    email: "Correo electrónico",
+    message: "¿Cómo podemos ayudarte?",
+    send: "Enviar solicitud",
+    sending: "Enviando...",
+    confirmationTitle: "¡Solicitud recibida!",
+    confirmationMessage: "Gracias por enviar tus datos. Hemos recibido tu solicitud correctamente. Nuestro equipo de soporte se pondrá en contacto contigo por correo electrónico con más instrucciones para vincular tu dispositivo de WhatsApp de forma segura.",
+    error: "No pudimos enviar tu solicitud. Inténtalo de nuevo."
+  }
+};
+
+const language = document.getElementById("language");
+
+function setLanguage(lang) {
+  const t = translations[lang];
+
+  document.getElementById("heading").textContent = t.heading;
+  document.getElementById("intro").textContent = t.intro;
+  document.getElementById("steps-title").textContent = t.stepsTitle;
+  document.getElementById("steps").innerHTML =
+    t.steps.map(item => `<li>${item}</li>`).join("");
+
+  document.getElementById("safety-title").textContent = t.safetyTitle;
+  document.getElementById("safety").innerHTML =
+    t.safety.map(item => `<li>${item}</li>`).join("");
+
+  document.getElementById("support-title").textContent = t.supportTitle;
+  document.getElementById("support-intro").textContent = t.supportIntro;
+  document.getElementById("name-label").textContent = t.name;
+  document.getElementById("email-label").textContent = t.email;
+  document.getElementById("message-label").textContent = t.message;
+  document.getElementById("send").textContent = t.send;
+  document.getElementById("confirmation-title").textContent = t.confirmationTitle;
+  document.getElementById("confirmation-message").textContent = t.confirmationMessage;
+  document.getElementById("status").textContent = "";
+
+  document.documentElement.lang = lang;
+}
+
+language.addEventListener("change", event => {
+  setLanguage(event.target.value);
+});
+
+document.getElementById("support-form").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const form = event.target;
+  const button = document.getElementById("send");
+  const status = document.getElementById("status");
+  const t = translations[language.value];
+
+  button.disabled = true;
+  button.textContent = t.sending;
+
+  try {
+    const response = await fetch("/api/support", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        message: document.getElementById("message").value
+      })
+    });
+
+    if (!response.ok) throw new Error("Submission failed");
+
+    form.hidden = true;
+    document.getElementById("confirmation").hidden = false;
+    document.getElementById("confirmation").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  } catch {
+    status.textContent = t.error;
+  } finally {
+    button.disabled = false;
+    button.textContent = t.send;
+  }
+});
+</script>
+
+</body>
+</html>
